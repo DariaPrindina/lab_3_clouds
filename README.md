@@ -7,40 +7,40 @@
 
 ### 1.1. Проверка состояния Nginx и валидности конфигурации
 
-![Проверка nginx status и version](image.png)
-![Проверка nginx -t](image-1.png)
+![Проверка nginx status и version](screenshots/image.png)
+![Проверка nginx -t](screenshots/image-1.png)
 
 ### 1.2. Проверка виртуальных хостов и правил маршрутизации
 
-![Проверка server_name и redirect для dariaprindina.ru](image-3.png)
-![Проверка server_name и redirect для vibe-x.ru](image-4.png)
+![Проверка server_name и redirect для dariaprindina.ru](screenshots/image-3.png)
+![Проверка server_name и redirect для vibe-x.ru](screenshots/image-4.png)
 
 ### 1.3. Подтверждение принудительного редиректа HTTP -> HTTPS
 
-![Редирект для vibe-x.ru](image-5.png)
-![Редирект для dariaprindina.ru](image-6.png)
+![Редирект для vibe-x.ru](screenshots/image-5.png)
+![Редирект для dariaprindina.ru](screenshots/image-6.png)
 
 ### 1.4. Подтверждение доступности сайтов по HTTPS и TLS
 
-![HTTPS + сертификат для vibe-x.ru](image-7.png)
-![HTTPS + сертификат для dariaprindina.ru](image-8.png)
-![Проверка certbot renew --dry-run](image-9.png)
+![HTTPS + сертификат для vibe-x.ru](screenshots/image-7.png)
+![HTTPS + сертификат для dariaprindina.ru](screenshots/image-8.png)
+![Проверка certbot renew --dry-run](screenshots/image-9.png)
 
 ### 1.5. Проверка DNS-резолвинга доменов
 
-![Проверка DNS](image-10.png)
+![Проверка DNS](screenshots/image-10.png)
 
 ### 1.6. Проверка открытых портов web-сервера
 
-![Проверка портов 80/443](image-11.png)
+![Проверка портов 80/443](screenshots/image-11.png)
 
 ### 1.7. Подтверждение обслуживания двух разных проектов
 
-![Разный контент двух доменов](image-12.png)
+![Разный контент двух доменов](screenshots/image-12.png)
 
 ### 1.8. Подтверждение использования alias
 
-![Фрагмент конфигурации с alias](image-13.png)
+![Фрагмент конфигурации с alias](screenshots/image-13.png)
 
 ### Вывод по 1 части
 
@@ -65,9 +65,9 @@ curl -i "https://vibe-x.ru/%2e%2e/%2e%2e/%2e%2e/%2e%2e/etc/passwd"
 curl -i "https://dariaprindina.ru/../../../../etc/nginx/nginx.conf"
 ```
 
-![Path traversal: попытка 1](image-14.png)
-![Path traversal: попытка 2](image-15.png)
-![Path traversal: попытка 3](image-16.png)
+![Path traversal: попытка 1](screenshots/image-14.png)
+![Path traversal: попытка 2](screenshots/image-15.png)
+![Path traversal: попытка 3](screenshots/image-16.png)
 
 По результатам ответов сервера доступ к системным файлам получен не был.
 
@@ -80,8 +80,8 @@ ffuf -u https://vibe-x.ru/FUZZ -w <WORDLIST> -mc 200,204,301,302,307,401,403
 ffuf -u https://dariaprindina.ru/FUZZ -w <WORDLIST> -mc 200,204,301,302,307,401,403
 ```
 
-![ffuf: результаты для одного домена](image-2.png)
-![ffuf: результаты для второго домена](image-17.png)
+![ffuf: результаты для одного домена](screenshots/image-2.png)
+![ffuf: результаты для второго домена](screenshots/image-17.png)
 
 По итогам `ffuf` были получены ответы только в рамках доступных публичных маршрутов, критичных скрытых разделов выявлено не было.
 
@@ -94,8 +94,8 @@ nikto -h https://vibe-x.ru
 nikto -h https://dariaprindina.ru
 ```
 
-![Nikto: результаты для vibe-x.ru](image-19.png)
-![Nikto: результаты для dariaprindina.ru](image-20.png)
+![Nikto: результаты для vibe-x.ru](screenshots/image-19.png)
+![Nikto: результаты для dariaprindina.ru](screenshots/image-20.png)
 
 По результатам сканирования были получены предупреждения и диагностическая информация по конфигурации web-сервера.
 
